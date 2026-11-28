@@ -1,0 +1,43 @@
+./scripts/test-req6.sh
+PASS: test guard rejected MySQL before RefreshDatabase.
+docker compose --profile test up -d --wait --wait-timeout 45 inventory-test
+ Container distributed-commerce-inventory-test-1 Starting
+ Container distributed-commerce-inventory-test-1 Started
+ Container distributed-commerce-inventory-test-1 Waiting
+ Container distributed-commerce-inventory-test-1 Healthy
+ Container distributed-commerce-test-run-53d8a9030ea7 Creating
+ Container distributed-commerce-test-run-53d8a9030ea7 Created
+PHPUnit 10.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.30
+Configuration: /var/www/html/phpunit.xml
+
+....................................................              52 / 52 (100%)
+
+Time: 00:00.479, Memory: 56.50 MB
+
+OK (52 tests, 173 assertions)
+ Container distributed-commerce-inventory-test-1 Stopping
+ Container distributed-commerce-inventory-test-1 Stopped
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/rules.yml
+  SUCCESS: 5 rules found
+
+Processing test file: /etc/prometheus/rules.test.yml
+  SUCCESS
+
+Checking '/etc/alertmanager/alertmanager.yml'  SUCCESS
+Found:
+ - global config
+ - route
+ - 0 inhibit rules
+ - 1 receivers
+ - 0 templates
+
+Check direct targets, dashboard, internal-only metrics and Redis isolation.
+Grafana: http://localhost:3000/d/commerce-req6
+Six scrape targets, isolated persistent counters, histograms, internal metrics and dashboard verified.
+PASS: verify

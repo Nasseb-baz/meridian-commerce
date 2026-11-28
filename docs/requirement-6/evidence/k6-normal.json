@@ -1,0 +1,36 @@
+{
+  "recorded_at": "2026-11-27T19:41:15.363025+00:00",
+  "command": "make demo-load",
+  "k6": {
+    "expected_requests": 500,
+    "iterations": 500,
+    "http_requests": 500,
+    "successful_requests": 500,
+    "failed_requests": 0,
+    "http_failure_rate": 0,
+    "p95_ms": 29.940699999999996,
+    "instances": {
+      "app1": 166,
+      "app2": 167,
+      "app3": 167,
+      "unknown": 0
+    },
+    "check_passes": 500,
+    "check_failures": 0
+  },
+  "prometheus": {
+    "delta_per_replica": {
+      "app1": 166.0,
+      "app2": 167.0,
+      "app3": 167.0
+    },
+    "p95_seconds": 0.010578849415523109,
+    "requests_per_second": 8.744169687369093,
+    "up": {
+      "app1": 1,
+      "app3": 1,
+      "app2": 1
+    }
+  },
+  "result": "PASS"
+}

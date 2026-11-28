@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-11-28T08:10:54.416350+00:00",
+  "command": "make demo-security",
+  "observed_events": [
+    "auth.login_succeeded",
+    "auth.login_failed",
+    "inventory.rpc_failed",
+    "framework.event"
+  ],
+  "tested_values": 10,
+  "docker_log_matches": 0,
+  "loki_matches": 0,
+  "log_rows": {
+    "docker": 614,
+    "loki": 30
+  },
+  "matches_by_category": {
+    "docker": {
+      "password": 0,
+      "jwt": 0,
+      "other": 0
+    },
+    "loki": {
+      "password": 0,
+      "jwt": 0,
+      "other": 0
+    }
+  },
+  "result": "PASS"
+}

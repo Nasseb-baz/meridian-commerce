@@ -1,0 +1,18 @@
+./scripts/verify-load.sh load
+{
+  "expected_requests": 500,
+  "iterations": 500,
+  "http_requests": 500,
+  "successful_requests": 500,
+  "failed_requests": 0,
+  "http_failure_rate": 0,
+  "p95_ms": 25.1665,
+  "instances": {
+    "app1": 166,
+    "app2": 166,
+    "app3": 168,
+    "unknown": 0
+  },
+  "check_passes": 500,
+  "check_failures": 0
+}

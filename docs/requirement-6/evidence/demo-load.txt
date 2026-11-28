@@ -1,0 +1,28 @@
+python3 scripts/requirement6.py load
+Requirement 6: load. Grafana: http://localhost:3000/d/commerce-req6
+{
+  "k6": {
+    "expected_requests": 500,
+    "iterations": 500,
+    "http_requests": 500,
+    "successful_requests": 500,
+    "failed_requests": 0,
+    "http_failure_rate": 0,
+    "p95_ms": 29.940699999999996,
+    "instances": {
+      "app1": 166,
+      "app2": 167,
+      "app3": 167,
+      "unknown": 0
+    },
+    "check_passes": 500,
+    "check_failures": 0
+  },
+  "prometheus_delta": {
+    "app1": 166.0,
+    "app2": 167.0,
+    "app3": 167.0
+  },
+  "server_p95_ms": 10.57884941552311
+}
+PASS: load

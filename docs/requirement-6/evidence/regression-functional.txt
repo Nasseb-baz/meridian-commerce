@@ -1,0 +1,5 @@
+python3 scripts/phase1.py functional
+Registration, login and cross-replica JWT: app1 app2 app3
+Order 42 persisted, received one email and notification, and restored stock 10 → 8 → 10 on cancellation.
+Admin and ownership restrictions, ETag, stock updates, compensation and concurrent purchase passed.
+Password and JWT canaries were absent from the inspected service logs.

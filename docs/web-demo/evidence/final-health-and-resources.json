@@ -1,0 +1,66 @@
+{
+  "recorded_at": "2026-11-28T08:12:32.054876+00:00",
+  "services": [
+    "alertmanager",
+    "alloy",
+    "app",
+    "app2",
+    "app3",
+    "db",
+    "db-replica",
+    "grafana",
+    "haproxy",
+    "inventory",
+    "loki",
+    "mailpit",
+    "prometheus",
+    "publisher",
+    "rabbitmq",
+    "redis",
+    "reverb",
+    "worker1",
+    "worker2",
+    "worker3"
+  ],
+  "replicas": {
+    "app2": 1,
+    "app1": 1,
+    "app3": 1
+  },
+  "queues": {
+    "orders": 0,
+    "emails": 0
+  },
+  "active_alerts": 0,
+  "prometheus_targets": 6,
+  "endpoint_status": {
+    "store": 200,
+    "dashboard": 200,
+    "grafana": 200,
+    "loki": 200,
+    "prometheus": 200,
+    "alertmanager": 200,
+    "mailpit": 200
+  },
+  "baseline": {
+    "containers": 20,
+    "memory_mib": 2414.85,
+    "cpu_percent": 22.07
+  },
+  "final": {
+    "containers": 20,
+    "memory_mib": 2909.65,
+    "cpu_percent": 12.46
+  },
+  "runner": {
+    "memory_mib": 18.38,
+    "cpu_percent": 0.0
+  },
+  "disk_kib": {
+    ".demo-runtime/runs.sqlite3": 128,
+    ".demo-runtime/evidence": 144,
+    "public/catalog": 300,
+    "tests/browser/node_modules": 19024
+  },
+  "docker_vm_memory_gib": 7.748
+}

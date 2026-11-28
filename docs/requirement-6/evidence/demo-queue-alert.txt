@@ -1,0 +1,12 @@
+python3 scripts/requirement6.py queue
+Requirement 6: queue. Grafana: http://localhost:3000/d/commerce-req6
+CommerceQueueBacklog: inactive
+CommerceQueueBacklog: pending
+CommerceQueueBacklog: firing
+Mailpit: [Commerce FIRING] CommerceQueueBacklog
+RabbitMQ ready messages with workers stopped: {'emails': 3, 'orders': 6}
+Queues drained. Email acknowledgements observed: 3
+Order 36 relay replay was acknowledged and retained one email and one notification.
+CommerceQueueBacklog: inactive
+Mailpit: [Commerce RESOLVED] CommerceQueueBacklog
+PASS: queue

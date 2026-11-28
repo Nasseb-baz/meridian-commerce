@@ -1,0 +1,52 @@
+{
+  "recorded_at": "2026-11-28T08:03:11.187Z",
+  "browser": "158.0.8127.37",
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "Allowlist, confirmation, and runner authentication",
+      "result": "PASS",
+      "details": {
+        "unexpected_arguments": 422,
+        "unknown_id": 422,
+        "missing_confirmation": 422,
+        "direct_unauthenticated": 401
+      }
+    },
+    {
+      "check": "Browser starts asynchronous runner and a conflicting job returns 409",
+      "result": "PASS",
+      "details": {
+        "run_id": "2c422431-e578-426a-a3c5-77c491089bf1"
+      }
+    },
+    {
+      "check": "Complete Requirement 6 browser run passed, with firing and resolution mail for three real alerts",
+      "result": "PASS",
+      "details": {
+        "steps": [
+          "query-tests",
+          "load",
+          "replica-alert",
+          "queue-alert",
+          "error-alert",
+          "trace",
+          "security",
+          "retry"
+        ],
+        "elapsed_seconds": 321.15
+      }
+    },
+    {
+      "check": "Persisted run and historical results reopened, and its correlation ID resolved to real Loki rows",
+      "result": "PASS"
+    },
+    {
+      "check": "Browser cancellation restored an observed app2 outage, with three healthy Prometheus targets",
+      "result": "PASS",
+      "details": {
+        "recovery": "Restored app2."
+      }
+    }
+  ]
+}

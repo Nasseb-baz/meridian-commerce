@@ -1,0 +1,1 @@
+{"name":"commerce-browser-checks","private":true,"type":"module","scripts":{"test":"node suite.mjs"},"devDependencies":{"playwright":"1.65.1"}}

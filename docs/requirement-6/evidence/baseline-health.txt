@@ -1,0 +1,21 @@
+docker compose ps -a
+NAME                                   IMAGE                                  COMMAND                  SERVICE         CREATED          STATUS                      PORTS
+distributed-commerce-app-1             distributed-commerce-app:local         "docker-php-entrypoi…"   app             26 minutes ago   Up 25 minutes (healthy)     80/tcp
+distributed-commerce-app-migrate-1     distributed-commerce-app:local         "docker-php-entrypoi…"   app-migrate     26 minutes ago   Exited (0) 23 minutes ago
+distributed-commerce-app2-1            distributed-commerce-app:local         "docker-php-entrypoi…"   app2            26 minutes ago   Up 25 minutes (healthy)     80/tcp
+distributed-commerce-app3-1            distributed-commerce-app:local         "docker-php-entrypoi…"   app3            26 minutes ago   Up 25 minutes (healthy)     80/tcp
+distributed-commerce-db-1              mysql:8.4                              "docker-entrypoint.s…"   db              37 minutes ago   Up 37 minutes (healthy)     3306/tcp, 33060/tcp
+distributed-commerce-db-replica-1      mysql:8.4                              "docker-entrypoint.s…"   db-replica      30 minutes ago   Up 30 minutes (healthy)     3306/tcp, 33060/tcp
+distributed-commerce-haproxy-1         haproxy:3.2-alpine                     "docker-entrypoint.s…"   haproxy         35 minutes ago   Up 35 minutes (healthy)     127.0.0.1:8000->80/tcp
+distributed-commerce-inventory-1       distributed-commerce-inventory:local   "python server.py"       inventory       26 minutes ago   Up 23 minutes (healthy)     50051/tcp
+distributed-commerce-mailpit-1         axllent/mailpit:v1.27                  "/mailpit"               mailpit         30 minutes ago   Up 21 minutes (healthy)     127.0.0.1:8025->8025/tcp
+distributed-commerce-publisher-1       distributed-commerce-app:local         "docker-php-entrypoi…"   publisher       26 minutes ago   Up 25 minutes               80/tcp
+distributed-commerce-rabbitmq-1        rabbitmq:4-management                  "docker-entrypoint.s…"   rabbitmq        37 minutes ago   Up 37 minutes (healthy)     127.0.0.1:15672->15672/tcp
+distributed-commerce-redis-1           redis:7-alpine                         "docker-entrypoint.s…"   redis           37 minutes ago   Up 37 minutes (healthy)     6379/tcp
+distributed-commerce-replica-setup-1   mysql:8.4                              "sh /setup-replica.sh"   replica-setup   34 minutes ago   Exited (0) 25 minutes ago
+distributed-commerce-reverb-1          distributed-commerce-app:local         "docker-php-entrypoi…"   reverb          26 minutes ago   Up 25 minutes (healthy)     80/tcp, 8080/tcp
+distributed-commerce-worker1-1         distributed-commerce-app:local         "docker-php-entrypoi…"   worker1         26 minutes ago   Up 23 minutes               80/tcp
+distributed-commerce-worker2-1         distributed-commerce-app:local         "docker-php-entrypoi…"   worker2         26 minutes ago   Up 23 minutes               80/tcp
+distributed-commerce-worker3-1         distributed-commerce-app:local         "docker-php-entrypoi…"   worker3         26 minutes ago   Up 23 minutes               80/tcp
+curl -fsS http://127.0.0.1:8000/ready
+{"status":"ready"}

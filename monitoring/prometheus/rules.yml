@@ -1,0 +1,46 @@
+groups:
+  - name: commerce
+    rules:
+      - record: commerce:http_requests:rate1m
+        expr: sum(rate(commerce_http_responses_total{job="laravel"}[1m]))
+      - record: commerce:http_5xx:ratio1m
+        expr: |
+          (
+            sum(rate(commerce_http_responses_total{job="laravel",status_class="5xx"}[1m]))
+            / commerce:http_requests:rate1m
+          ) and (commerce:http_requests:rate1m > 0)
+
+      - alert: CommerceQueueBacklog
+        expr: rabbitmq_detailed_queue_messages_ready{job="rabbitmq-queues",vhost="/",queue="emails"} > 2
+        for: 30s
+        labels:
+          severity: warning
+          service: rabbitmq
+        annotations:
+          summary: Email confirmation backlog
+          description: The emails queue has had more than two ready messages for 30 seconds.
+          action: Check worker processes, mail delivery and RabbitMQ acknowledgements.
+
+      - alert: CommerceHighHttp5xxRate
+        expr: |
+          (commerce:http_5xx:ratio1m > 0.05)
+          and (sum(increase(commerce_http_responses_total{job="laravel"}[1m])) >= 20)
+        for: 1m
+        labels:
+          severity: critical
+          service: laravel
+        annotations:
+          summary: Sustained Laravel HTTP 5xx rate
+          description: More than 5% of Laravel responses were 5xx with at least 20 requests per minute.
+          action: Inspect the failing route and correlated error logs, then check the inventory dependency.
+
+      - alert: CommerceReplicaUnavailable
+        expr: up{job="laravel"} == 0
+        for: 15s
+        labels:
+          severity: warning
+          service: laravel
+        annotations:
+          summary: Laravel replica unavailable
+          description: Prometheus cannot scrape {{ $labels.instance }} for at least 15 seconds.
+          action: Check container readiness and HAProxy backend health.

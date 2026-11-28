@@ -1,0 +1,51 @@
+# HELP commerce_app_info Application identity.
+# TYPE commerce_app_info gauge
+commerce_app_info{app_instance="app1"} 1
+# HELP commerce_http_responses_total Completed application requests by status class.
+# TYPE commerce_http_responses_total counter
+commerce_http_responses_total{status_class="1xx"} 0
+commerce_http_responses_total{status_class="2xx"} 458
+commerce_http_responses_total{status_class="3xx"} 1
+commerce_http_responses_total{status_class="4xx"} 5
+commerce_http_responses_total{status_class="5xx"} 39
+# HELP commerce_http_requests_total Completed application requests by route, method and status.
+# TYPE commerce_http_requests_total counter
+commerce_http_requests_total{method="POST",route="api/v1/orders",status="422"} 1
+commerce_http_requests_total{method="POST",route="api/v1/auth/login",status="401"} 1
+commerce_http_requests_total{method="POST",route="api/v1/orders",status="503"} 39
+commerce_http_requests_total{method="POST",route="api/broadcasting/auth",status="200"} 1
+commerce_http_requests_total{method="POST",route="api/v1/products",status="201"} 4
+commerce_http_requests_total{method="GET",route="api/v1/auth/me",status="200"} 1
+commerce_http_requests_total{method="PATCH",route="api/v1/notifications/{notification}/read",status="403"} 1
+commerce_http_requests_total{method="GET",route="api/v1/orders/{order}",status="403"} 1
+commerce_http_requests_total{method="GET",route="api/v1/products/{product}",status="304"} 1
+commerce_http_requests_total{method="GET",route="api/v1/notifications",status="200"} 3
+commerce_http_requests_total{method="POST",route="api/v1/orders",status="201"} 4
+commerce_http_requests_total{method="GET",route="api/v1/orders",status="200"} 1
+commerce_http_requests_total{method="GET",route="api/v1/auth/me",status="401"} 1
+commerce_http_requests_total{method="POST",route="api/v1/auth/register",status="201"} 2
+commerce_http_requests_total{method="GET",route="api/v1/products",status="200"} 433
+commerce_http_requests_total{method="POST",route="api/v1/auth/login",status="200"} 8
+commerce_http_requests_total{method="GET",route="api/v1/products/{product}",status="200"} 1
+# HELP commerce_http_request_duration_seconds Application request handling duration in seconds.
+# TYPE commerce_http_request_duration_seconds histogram
+commerce_http_request_duration_seconds_bucket{le="0.0025"} 115
+commerce_http_request_duration_seconds_bucket{le="0.005"} 324
+commerce_http_request_duration_seconds_bucket{le="0.010"} 432
+commerce_http_request_duration_seconds_bucket{le="0.015"} 456
+commerce_http_request_duration_seconds_bucket{le="0.020"} 475
+commerce_http_request_duration_seconds_bucket{le="0.025"} 481
+commerce_http_request_duration_seconds_bucket{le="0.030"} 484
+commerce_http_request_duration_seconds_bucket{le="0.040"} 486
+commerce_http_request_duration_seconds_bucket{le="0.050"} 487
+commerce_http_request_duration_seconds_bucket{le="0.075"} 487
+commerce_http_request_duration_seconds_bucket{le="0.100"} 487
+commerce_http_request_duration_seconds_bucket{le="0.250"} 500
+commerce_http_request_duration_seconds_bucket{le="0.500"} 500
+commerce_http_request_duration_seconds_bucket{le="1"} 500
+commerce_http_request_duration_seconds_bucket{le="2"} 501
+commerce_http_request_duration_seconds_bucket{le="2.5"} 503
+commerce_http_request_duration_seconds_bucket{le="5"} 503
+commerce_http_request_duration_seconds_bucket{le="+Inf"} 503
+commerce_http_request_duration_seconds_sum 10.016185421
+commerce_http_request_duration_seconds_count 503

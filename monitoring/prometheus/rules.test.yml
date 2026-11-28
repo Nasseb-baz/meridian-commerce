@@ -1,0 +1,67 @@
+rule_files:
+  - rules.yml
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: 'rabbitmq_detailed_queue_messages_ready{job="rabbitmq-queues",instance="rabbitmq:15692",vhost="/",queue="emails"}'
+        values: '0 3+0x8 0+0x20'
+      - series: 'rabbitmq_detailed_queue_messages_ready{job="rabbitmq-queues",instance="rabbitmq:15692",vhost="/",queue="orders"}'
+        values: '0 20+0x30'
+    alert_rule_test:
+      - {eval_time: 25s, alertname: CommerceQueueBacklog, exp_alerts: []}
+      - eval_time: 40s
+        alertname: CommerceQueueBacklog
+        exp_alerts:
+          - exp_labels: {severity: warning, service: rabbitmq, job: rabbitmq-queues, instance: "rabbitmq:15692", vhost: "/", queue: emails}
+            exp_annotations:
+              summary: Email confirmation backlog
+              description: The emails queue has had more than two ready messages for 30 seconds.
+              action: Check worker processes, mail delivery and RabbitMQ acknowledgements.
+      - {eval_time: 1m, alertname: CommerceQueueBacklog, exp_alerts: []}
+
+  - interval: 5s
+    input_series:
+      - series: 'commerce_http_responses_total{job="laravel",instance="app1",status_class="2xx"}'
+        values: '0+9x30 270+10x30'
+      - series: 'commerce_http_responses_total{job="laravel",instance="app1",status_class="5xx"}'
+        values: '0+1x30 30+0x30'
+    alert_rule_test:
+      - {eval_time: 45s, alertname: CommerceHighHttp5xxRate, exp_alerts: []}
+      - eval_time: 1m30s
+        alertname: CommerceHighHttp5xxRate
+        exp_alerts:
+          - exp_labels: {severity: critical, service: laravel}
+            exp_annotations:
+              summary: Sustained Laravel HTTP 5xx rate
+              description: More than 5% of Laravel responses were 5xx with at least 20 requests per minute.
+              action: Inspect the failing route and correlated error logs, then check the inventory dependency.
+      - {eval_time: 4m, alertname: CommerceHighHttp5xxRate, exp_alerts: []}
+
+  - interval: 5s
+    input_series:
+      - series: 'commerce_http_responses_total{job="laravel",instance="app1",status_class="5xx"}'
+        values: '0+1x45'
+    alert_rule_test:
+      - {eval_time: 3m, alertname: CommerceHighHttp5xxRate, exp_alerts: []}
+
+  - interval: 5s
+    input_series:
+      - series: 'commerce_http_responses_total{job="laravel",instance="app1",status_class="2xx"}'
+        values: '0+4x45'
+      - series: 'commerce_http_responses_total{job="laravel",instance="app1",status_class="5xx"}'
+        values: '0+0x45'
+      - series: 'up{job="laravel",instance="app2"}'
+        values: '1 0+0x8 1+0x30'
+    alert_rule_test:
+      - {eval_time: 3m, alertname: CommerceHighHttp5xxRate, exp_alerts: []}
+      - {eval_time: 15s, alertname: CommerceReplicaUnavailable, exp_alerts: []}
+      - eval_time: 30s
+        alertname: CommerceReplicaUnavailable
+        exp_alerts:
+          - exp_labels: {severity: warning, service: laravel, job: laravel, instance: app2}
+            exp_annotations:
+              summary: Laravel replica unavailable
+              description: Prometheus cannot scrape app2 for at least 15 seconds.
+              action: Check container readiness and HAProxy backend health.
+      - {eval_time: 1m, alertname: CommerceReplicaUnavailable, exp_alerts: []}

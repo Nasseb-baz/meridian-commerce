@@ -1,0 +1,40 @@
+{
+  "recorded_at": "2026-11-27T19:53:16.703234+00:00",
+  "alert": "CommerceHighHttp5xxRate",
+  "transitions": [
+    {
+      "state": "inactive",
+      "timestamp": "2026-11-27T19:51:14.175263+00:00"
+    },
+    {
+      "state": "pending",
+      "timestamp": "2026-11-27T19:51:29.414589+00:00"
+    },
+    {
+      "state": "firing",
+      "timestamp": "2026-11-27T19:52:29.453147+00:00"
+    },
+    {
+      "state": "inactive",
+      "timestamp": "2026-11-27T19:53:14.676478+00:00"
+    }
+  ],
+  "notifications": {
+    "firing": {
+      "subject": "[Commerce FIRING] CommerceHighHttp5xxRate",
+      "created": "2026-11-27T19:52:30.919Z"
+    },
+    "resolved": {
+      "subject": "[Commerce RESOLVED] CommerceHighHttp5xxRate",
+      "created": "2026-11-27T19:53:15.945Z"
+    }
+  },
+  "command": "make demo-error-alert",
+  "http_503": 74,
+  "prometheus_5xx_ratio": 1.0,
+  "prometheus_one_minute_requests": 56.725289436497505,
+  "recovered_order": 39,
+  "recovery_http_status": 201,
+  "stock_after_cancel": 10,
+  "result": "PASS"
+}

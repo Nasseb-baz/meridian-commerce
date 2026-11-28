@@ -1,0 +1,96 @@
+{
+  "recorded_at": "2026-11-27T19:54:55.814496+00:00",
+  "command": "make test-req6",
+  "targets": [
+    {
+      "scrapeUrl": "http://app:80/metrics",
+      "labels": {
+        "instance": "app1",
+        "job": "laravel"
+      },
+      "health": "up"
+    },
+    {
+      "scrapeUrl": "http://app2:80/metrics",
+      "labels": {
+        "instance": "app2",
+        "job": "laravel"
+      },
+      "health": "up"
+    },
+    {
+      "scrapeUrl": "http://app3:80/metrics",
+      "labels": {
+        "instance": "app3",
+        "job": "laravel"
+      },
+      "health": "up"
+    },
+    {
+      "scrapeUrl": "http://prometheus:9090/metrics",
+      "labels": {
+        "instance": "prometheus:9090",
+        "job": "prometheus"
+      },
+      "health": "up"
+    },
+    {
+      "scrapeUrl": "http://rabbitmq:15692/metrics",
+      "labels": {
+        "instance": "rabbitmq:15692",
+        "job": "rabbitmq"
+      },
+      "health": "up"
+    },
+    {
+      "scrapeUrl": "http://rabbitmq:15692/metrics/detailed?family=queue_coarse_metrics&family=queue_consumer_count&family=queue_delivery_metrics&queue=%5E%28emails%7Corders%29%24&vhost=%2F",
+      "labels": {
+        "instance": "rabbitmq:15692",
+        "job": "rabbitmq-queues"
+      },
+      "health": "up"
+    }
+  ],
+  "replica_metric_counts": {
+    "before": {
+      "app": [
+        488,
+        488
+      ],
+      "app2": [
+        304,
+        304
+      ],
+      "app3": [
+        496,
+        496
+      ]
+    },
+    "after": {
+      "app": [
+        503,
+        503
+      ],
+      "app2": [
+        304,
+        304
+      ],
+      "app3": [
+        496,
+        496
+      ]
+    },
+    "values": [
+      "request count",
+      "histogram count"
+    ]
+  },
+  "cache_invalidation_preserved_metrics": true,
+  "concurrent_requests": 12,
+  "grafana": {
+    "uid": "commerce-req6",
+    "provisioned": true,
+    "panels": 27
+  },
+  "result": "PASS"
+}

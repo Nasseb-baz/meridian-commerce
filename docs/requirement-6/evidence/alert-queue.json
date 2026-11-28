@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-11-27T19:51:14.050263+00:00",
+  "alert": "CommerceQueueBacklog",
+  "transitions": [
+    {
+      "state": "inactive",
+      "timestamp": "2026-11-27T19:49:50.322374+00:00"
+    },
+    {
+      "state": "pending",
+      "timestamp": "2026-11-27T19:50:04.435145+00:00"
+    },
+    {
+      "state": "firing",
+      "timestamp": "2026-11-27T19:50:34.632049+00:00"
+    },
+    {
+      "state": "inactive",
+      "timestamp": "2026-11-27T19:51:14.047522+00:00"
+    }
+  ],
+  "notifications": {
+    "firing": {
+      "subject": "[Commerce FIRING] CommerceQueueBacklog",
+      "created": "2026-11-27T19:50:35.923Z"
+    },
+    "resolved": {
+      "subject": "[Commerce RESOLVED] CommerceQueueBacklog",
+      "created": "2026-11-27T19:51:05.938Z"
+    }
+  },
+  "command": "make demo-queue-alert",
+  "ready_normal": 0.0,
+  "ready_during": 3.0,
+  "ready_after": 0.0,
+  "polls_per_second": [
+    6.0,
+    0.0,
+    5.733333333333333
+  ],
+  "result": "PASS"
+}

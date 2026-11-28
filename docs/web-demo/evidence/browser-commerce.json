@@ -1,0 +1,89 @@
+{
+  "recorded_at": "2026-11-28T08:04:37.734Z",
+  "browser": "158.0.8127.37",
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "Storefront catalog, locally served artwork, product details, category and price sort",
+      "result": "PASS"
+    },
+    {
+      "check": "Browser registration, customer login and logout, wrong credentials and server-side role enforcement",
+      "result": "PASS",
+      "details": {
+        "registration": 201,
+        "unauthenticated": 401,
+        "customer_forbidden": 403
+      }
+    },
+    {
+      "check": "An invalid image with a JPEG extension and claimed JPEG content type is rejected",
+      "result": "PASS",
+      "details": {
+        "http": 422
+      }
+    },
+    {
+      "check": "Admin product with preview and upload on one replica, identical WebP on all three",
+      "result": "PASS",
+      "details": {
+        "product_id": 78,
+        "upload_replica": "app1",
+        "sha256_by_replica": {
+          "app": "77bde9234dc05e2ec313183fe46cbd9b1111ce335220a7b1ec780770fe3d1901",
+          "app2": "77bde9234dc05e2ec313183fe46cbd9b1111ce335220a7b1ec780770fe3d1901",
+          "app3": "77bde9234dc05e2ec313183fe46cbd9b1111ce335220a7b1ec780770fe3d1901"
+        }
+      }
+    },
+    {
+      "check": "Product edit, replacement image and inventory screen use real stock RPC",
+      "result": "PASS",
+      "details": {
+        "authoritative_stock": [
+          8,
+          12,
+          9
+        ],
+        "replacement_sha256": "4445ab882956f7aff67049b8e1dd5f46740e909f2bc1ae70ad5e0b70acbea27a"
+      }
+    },
+    {
+      "check": "Actual customer checkout, own order, notification and stock reservation",
+      "result": "PASS",
+      "details": {
+        "order_id": 60,
+        "correlation_id": "46ba7314-2740-4ac7-a989-2d1ccc0889f9",
+        "reverb_frames": 1,
+        "stock_after": 7
+      }
+    },
+    {
+      "check": "Admin order status changes and cancellation propagate through private Reverb; released stock is restored",
+      "result": "PASS",
+      "details": {
+        "restored_stock": 9
+      }
+    },
+    {
+      "check": "Live Prometheus data for all replicas and verified provisioned Grafana page",
+      "result": "PASS"
+    },
+    {
+      "check": "Direct Correlation ID search returns Laravel, Publisher/RabbitMQ and worker log events",
+      "result": "PASS"
+    },
+    {
+      "check": "Architecture topology, order flow and authoritative 16-row checklist",
+      "result": "PASS"
+    },
+    {
+      "check": "390-pixel storefront and admin navigation without page overflow; dark theme toggles",
+      "result": "PASS"
+    },
+    {
+      "check": "Invalid session is cleared and protected pages redirect to sign-in",
+      "result": "PASS"
+    }
+  ]
+}

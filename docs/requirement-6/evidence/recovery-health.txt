@@ -1,0 +1,151 @@
+docker compose up -d --no-build --wait --wait-timeout 150
+ Container distributed-commerce-rabbitmq-1 Running
+ Container distributed-commerce-loki-1 Running
+ Container distributed-commerce-mailpit-1 Running
+ Container distributed-commerce-grafana-1 Running
+ Container distributed-commerce-prometheus-1 Running
+ Container distributed-commerce-db-1 Running
+ Container distributed-commerce-alloy-1 Running
+ Container distributed-commerce-inventory-1 Running
+ Container distributed-commerce-haproxy-1 Running
+ Container distributed-commerce-redis-1 Running
+ Container distributed-commerce-alertmanager-1 Running
+ Container distributed-commerce-db-replica-1 Running
+ Container distributed-commerce-app-migrate-1 Recreate
+ Container distributed-commerce-reverb-1 Recreate
+ Container distributed-commerce-app-migrate-1 Recreated
+ Container distributed-commerce-app-1 Recreate
+ Container distributed-commerce-app3-1 Recreate
+ Container distributed-commerce-app2-1 Recreate
+ Container distributed-commerce-app2-1 Recreated
+ Container distributed-commerce-reverb-1 Recreated
+ Container distributed-commerce-worker1-1 Recreate
+ Container distributed-commerce-worker2-1 Recreate
+ Container distributed-commerce-publisher-1 Recreate
+ Container distributed-commerce-worker3-1 Recreate
+ Container distributed-commerce-app3-1 Recreated
+ Container distributed-commerce-app-1 Recreated
+ Container distributed-commerce-worker1-1 Recreated
+ Container distributed-commerce-publisher-1 Recreated
+ Container distributed-commerce-worker2-1 Recreated
+ Container distributed-commerce-worker3-1 Recreated
+ Container distributed-commerce-reverb-1 Starting
+ Container distributed-commerce-db-1 Waiting
+ Container distributed-commerce-inventory-1 Waiting
+ Container distributed-commerce-db-replica-1 Waiting
+ Container distributed-commerce-rabbitmq-1 Waiting
+ Container distributed-commerce-redis-1 Waiting
+ Container distributed-commerce-mailpit-1 Waiting
+ Container distributed-commerce-inventory-1 Healthy
+ Container distributed-commerce-db-replica-1 Healthy
+ Container distributed-commerce-mailpit-1 Healthy
+ Container distributed-commerce-db-1 Healthy
+ Container distributed-commerce-replica-setup-1 Starting
+ Container distributed-commerce-redis-1 Healthy
+ Container distributed-commerce-app-migrate-1 Starting
+ Container distributed-commerce-rabbitmq-1 Healthy
+ Container distributed-commerce-reverb-1 Started
+ Container distributed-commerce-reverb-1 Waiting
+ Container distributed-commerce-replica-setup-1 Started
+ Container distributed-commerce-replica-setup-1 Waiting
+ Container distributed-commerce-app-migrate-1 Started
+ Container distributed-commerce-app-migrate-1 Waiting
+ Container distributed-commerce-replica-setup-1 Exited
+ Container distributed-commerce-app-migrate-1 Exited
+ Container distributed-commerce-app2-1 Starting
+ Container distributed-commerce-app-1 Starting
+ Container distributed-commerce-app3-1 Starting
+ Container distributed-commerce-app2-1 Started
+ Container distributed-commerce-app2-1 Waiting
+ Container distributed-commerce-app-1 Started
+ Container distributed-commerce-app-1 Waiting
+ Container distributed-commerce-app3-1 Started
+ Container distributed-commerce-app3-1 Waiting
+ Container distributed-commerce-reverb-1 Healthy
+ Container distributed-commerce-worker3-1 Starting
+ Container distributed-commerce-worker2-1 Starting
+ Container distributed-commerce-worker1-1 Starting
+ Container distributed-commerce-publisher-1 Starting
+ Container distributed-commerce-worker3-1 Started
+ Container distributed-commerce-worker2-1 Started
+ Container distributed-commerce-worker1-1 Started
+ Container distributed-commerce-publisher-1 Started
+ Container distributed-commerce-app2-1 Healthy
+ Container distributed-commerce-app-1 Healthy
+ Container distributed-commerce-app3-1 Healthy
+ Container distributed-commerce-db-replica-1 Waiting
+ Container distributed-commerce-app-migrate-1 Waiting
+ Container distributed-commerce-loki-1 Waiting
+ Container distributed-commerce-app3-1 Waiting
+ Container distributed-commerce-mailpit-1 Waiting
+ Container distributed-commerce-inventory-1 Waiting
+ Container distributed-commerce-app-1 Waiting
+ Container distributed-commerce-app2-1 Waiting
+ Container distributed-commerce-reverb-1 Waiting
+ Container distributed-commerce-grafana-1 Waiting
+ Container distributed-commerce-prometheus-1 Waiting
+ Container distributed-commerce-replica-setup-1 Waiting
+ Container distributed-commerce-db-1 Waiting
+ Container distributed-commerce-alertmanager-1 Waiting
+ Container distributed-commerce-rabbitmq-1 Waiting
+ Container distributed-commerce-publisher-1 Waiting
+ Container distributed-commerce-worker1-1 Waiting
+ Container distributed-commerce-redis-1 Waiting
+ Container distributed-commerce-alloy-1 Waiting
+ Container distributed-commerce-worker3-1 Waiting
+ Container distributed-commerce-worker2-1 Waiting
+ Container distributed-commerce-haproxy-1 Waiting
+ Container distributed-commerce-app-migrate-1 Exited
+ Container distributed-commerce-replica-setup-1 Exited
+ Container distributed-commerce-alertmanager-1 Healthy
+ Container distributed-commerce-db-replica-1 Healthy
+ Container distributed-commerce-mailpit-1 Healthy
+ Container distributed-commerce-haproxy-1 Healthy
+ Container distributed-commerce-app2-1 Healthy
+ Container distributed-commerce-reverb-1 Healthy
+ Container distributed-commerce-app-1 Healthy
+ Container distributed-commerce-worker1-1 Healthy
+ Container distributed-commerce-worker2-1 Healthy
+ Container distributed-commerce-inventory-1 Healthy
+ Container distributed-commerce-db-1 Healthy
+ Container distributed-commerce-grafana-1 Healthy
+ Container distributed-commerce-loki-1 Healthy
+ Container distributed-commerce-alloy-1 Healthy
+ Container distributed-commerce-redis-1 Healthy
+ Container distributed-commerce-prometheus-1 Healthy
+ Container distributed-commerce-publisher-1 Healthy
+ Container distributed-commerce-app3-1 Healthy
+ Container distributed-commerce-worker3-1 Healthy
+ Container distributed-commerce-rabbitmq-1 Healthy
+/Library/Developer/CommandLineTools/usr/bin/make health
+docker compose ps -a
+NAME                                    IMAGE                                                                                               COMMAND                  SERVICE          CREATED             STATUS                       PORTS
+distributed-commerce-alertmanager-1     prom/alertmanager:v0.35.1@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36   "/bin/alertmanager -…"   alertmanager     7 minutes ago       Up 6 minutes                 127.0.0.1:9093->9093/tcp
+distributed-commerce-alloy-1            grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189       "/bin/alloy run --se…"   alloy            7 minutes ago       Up 6 minutes                 127.0.0.1:12345->12345/tcp
+distributed-commerce-app-1              distributed-commerce-app:local                                                                      "docker-php-entrypoi…"   app              50 seconds ago      Up 6 seconds (healthy)       80/tcp
+distributed-commerce-app-migrate-1      distributed-commerce-app:local                                                                      "docker-php-entrypoi…"   app-migrate      51 seconds ago      Exited (0) 6 seconds ago
+distributed-commerce-app2-1             distributed-commerce-app:local                                                                      "docker-php-entrypoi…"   app2             50 seconds ago      Up 6 seconds (healthy)       80/tcp
+distributed-commerce-app3-1             distributed-commerce-app:local                                                                      "docker-php-entrypoi…"   app3             50 seconds ago      Up 6 seconds (healthy)       80/tcp
+distributed-commerce-db-1               mysql:8.4                                                                                           "docker-entrypoint.s…"   db               About an hour ago   Up About an hour (healthy)   3306/tcp, 33060/tcp
+distributed-commerce-db-replica-1       mysql:8.4                                                                                           "docker-entrypoint.s…"   db-replica       59 minutes ago      Up 58 minutes (healthy)      3306/tcp, 33060/tcp
+distributed-commerce-grafana-1          grafana/grafana:13.3.2@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101      "/run.sh"                grafana          7 minutes ago       Up 6 minutes                 127.0.0.1:3000->3000/tcp
+distributed-commerce-haproxy-1          haproxy:3.2-alpine                                                                                  "docker-entrypoint.s…"   haproxy          About an hour ago   Up 20 minutes (healthy)      127.0.0.1:8000->80/tcp
+distributed-commerce-inventory-1        distributed-commerce-inventory:local                                                                "python server.py"       inventory        7 minutes ago       Up 3 minutes (healthy)       50051/tcp
+distributed-commerce-inventory-test-1   distributed-commerce-inventory:local                                                                "python server.py"       inventory-test   6 minutes ago       Exited (0) 52 seconds ago
+distributed-commerce-loki-1             grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e         "/usr/bin/loki -conf…"   loki             7 minutes ago       Up 6 minutes                 127.0.0.1:3100->3100/tcp
+distributed-commerce-mailpit-1          axllent/mailpit:v1.27                                                                               "/mailpit"               mailpit          59 minutes ago      Up 2 minutes (healthy)       127.0.0.1:8025->8025/tcp
+distributed-commerce-prometheus-1       prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06     "/bin/prometheus --c…"   prometheus       7 minutes ago       Up 6 minutes                 127.0.0.1:9090->9090/tcp
+distributed-commerce-publisher-1        distributed-commerce-app:local                                                                      "docker-php-entrypoi…"   publisher        47 seconds ago      Up 1 second                  80/tcp
+distributed-commerce-rabbitmq-1         rabbitmq:4-management                                                                               "docker-entrypoint.s…"   rabbitmq         About an hour ago   Up About an hour (healthy)   127.0.0.1:15672->15672/tcp
+distributed-commerce-redis-1            redis:7-alpine                                                                                      "docker-entrypoint.s…"   redis            About an hour ago   Up About an hour (healthy)   6379/tcp
+distributed-commerce-replica-setup-1    mysql:8.4                                                                                           "sh /setup-replica.sh"   replica-setup    About an hour ago   Exited (0) 6 seconds ago
+distributed-commerce-reverb-1           distributed-commerce-app:local                                                                      "docker-php-entrypoi…"   reverb           51 seconds ago      Up 7 seconds (healthy)       80/tcp, 8080/tcp
+distributed-commerce-worker1-1          distributed-commerce-app:local                                                                      "docker-php-entrypoi…"   worker1          47 seconds ago      Up 1 second                  80/tcp
+distributed-commerce-worker2-1          distributed-commerce-app:local                                                                      "docker-php-entrypoi…"   worker2          47 seconds ago      Up 1 second                  80/tcp
+distributed-commerce-worker3-1          distributed-commerce-app:local                                                                      "docker-php-entrypoi…"   worker3          47 seconds ago      Up 1 second                  80/tcp
+curl -fsS http://127.0.0.1:8000/ready
+{"status":"ready"}
+Going to remove distributed-commerce-inventory-test-1
+ Container distributed-commerce-inventory-test-1 Removing
+ Container distributed-commerce-inventory-test-1 Removed
+   INFO  No failed jobs found.

@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-11-27T19:53:33.199444+00:00",
+  "command": "make demo-security",
+  "observed_events": [
+    "auth.login_succeeded",
+    "auth.login_failed",
+    "inventory.rpc_failed",
+    "framework.event"
+  ],
+  "tested_values": 10,
+  "docker_log_matches": 0,
+  "loki_matches": 0,
+  "result": "PASS"
+}

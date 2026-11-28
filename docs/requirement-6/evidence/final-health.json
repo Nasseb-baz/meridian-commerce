@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-11-27T19:58:18.028836+00:00",
+  "compose_running": [
+    "alertmanager",
+    "alloy",
+    "app",
+    "app2",
+    "app3",
+    "db",
+    "db-replica",
+    "grafana",
+    "haproxy",
+    "inventory",
+    "loki",
+    "mailpit",
+    "prometheus",
+    "publisher",
+    "rabbitmq",
+    "redis",
+    "reverb",
+    "worker1",
+    "worker2",
+    "worker3"
+  ],
+  "http_checks": {
+    "commerce": 200,
+    "grafana": 200,
+    "prometheus": 200,
+    "alertmanager": 200,
+    "loki": 200,
+    "alloy": 200,
+    "mailpit": 200
+  },
+  "targets_up": 6,
+  "replicas": {
+    "app1": 1,
+    "app3": 1,
+    "app2": 1
+  },
+  "alert_rules": {
+    "CommerceQueueBacklog": "inactive",
+    "CommerceHighHttp5xxRate": "inactive",
+    "CommerceReplicaUnavailable": "inactive"
+  },
+  "queues": {
+    "emails": {
+      "ready": 0,
+      "unacked": 0
+    },
+    "orders": {
+      "ready": 0,
+      "unacked": 0
+    }
+  },
+  "stored_trace_queryable_after_recovery": true,
+  "result": "PASS"
+}

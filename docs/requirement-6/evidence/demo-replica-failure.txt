@@ -1,0 +1,10 @@
+python3 scripts/requirement6.py replica
+Requirement 6: replica. Grafana: http://localhost:3000/d/commerce-req6
+CommerceReplicaUnavailable: inactive
+CommerceReplicaUnavailable: pending
+CommerceReplicaUnavailable: firing
+Mailpit: [Commerce FIRING] CommerceReplicaUnavailable
+CommerceReplicaUnavailable: inactive
+Mailpit: [Commerce RESOLVED] CommerceReplicaUnavailable
+HAProxy served 494/500 requests. All three replicas recovered.
+PASS: replica

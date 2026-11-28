@@ -1,0 +1,12 @@
+python3 scripts/requirement6.py errors
+Stop inventory, produce actual order 503 responses and verify recovery.
+Grafana: http://localhost:3000/d/commerce-req6
+Alert states: http://localhost:9090/alerts. Delivery: http://localhost:8025.
+CommerceHighHttp5xxRate: inactive
+CommerceHighHttp5xxRate: pending
+CommerceHighHttp5xxRate: firing
+Mailpit: [Commerce FIRING] CommerceHighHttp5xxRate
+CommerceHighHttp5xxRate: inactive
+Mailpit: [Commerce RESOLVED] CommerceHighHttp5xxRate
+74 genuine 503 responses. Order 39 returned 201 after recovery.
+PASS: errors

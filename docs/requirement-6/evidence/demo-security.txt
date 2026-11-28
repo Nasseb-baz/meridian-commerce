@@ -1,0 +1,6 @@
+python3 scripts/requirement6.py security
+Exercise authentication and order failures, then scan Docker and Loki.
+Grafana: http://localhost:3000/d/commerce-req6
+Observed login, authentication failure, failed RPC and formatter event.
+Sensitive values tested: 10. Docker matches: 0. Loki matches: 0.
+PASS: security

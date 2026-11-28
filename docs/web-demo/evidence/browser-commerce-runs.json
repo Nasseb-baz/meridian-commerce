@@ -1,0 +1,370 @@
+[
+  {
+    "id": "84376fb7-a5b7-44a6-88fe-559d299159d1",
+    "test": "rest",
+    "requirement": 1,
+    "state": "Passed",
+    "stage": "Complete",
+    "created_at": "2026-11-28T08:04:38.886235+00:00",
+    "started_at": "2026-11-28T08:04:38.886847+00:00",
+    "finished_at": "2026-11-28T08:04:42.990692+00:00",
+    "duration_seconds": 4.1,
+    "current_step": 1,
+    "total_steps": 1,
+    "active_test": null,
+    "output": [
+      "python3 scripts/phase1.py functional",
+      "POST /api/v1/auth/login → HTTP 200",
+      "POST /api/v1/auth/register → HTTP 201",
+      "POST /api/v1/auth/login → HTTP 200",
+      "POST /api/v1/auth/login → HTTP 401",
+      "GET /api/v1/auth/me → HTTP 401",
+      "POST /api/v1/products → HTTP 403",
+      "POST /api/v1/orders → HTTP 422",
+      "Registration, login and cross-replica JWT: app1 app2 app3",
+      "POST /api/v1/products → HTTP 201",
+      "GET /api/v1/products → HTTP 200",
+      "GET /api/v1/products/79 → HTTP 200",
+      "GET /api/v1/products/79 → HTTP 200",
+      "GET /api/v1/products/79 → HTTP 304",
+      "PUT /api/v1/products/79 → HTTP 200",
+      "GET /api/v1/products/79 → HTTP 200",
+      "POST /api/v1/products → HTTP 201",
+      "POST /api/v1/orders → HTTP 422",
+      "POST /api/v1/products → HTTP 201",
+      "POST /api/v1/orders → HTTP 201",
+      "PATCH /api/v1/orders/61/status → HTTP 200",
+      "POST /api/v1/products → HTTP 201",
+      "POST /api/v1/orders → HTTP 201",
+      "GET /api/v1/orders/62 → HTTP 200",
+      "GET /api/v1/products/82 → HTTP 200",
+      "GET /api/v1/messages → HTTP 200",
+      "GET /api/v1/messages → HTTP 200",
+      "GET /api/v1/notifications → HTTP 200",
+      "PATCH /api/v1/orders/62/status → HTTP 200",
+      "PATCH /api/v1/orders/62/status → HTTP 200",
+      "Order 62 persisted, received one email and notification, and restored stock 10 → 8 → 10 on cancellation.",
+      "POST /api/v1/auth/register → HTTP 201",
+      "POST /api/v1/auth/login → HTTP 200",
+      "GET /api/v1/orders/62 → HTTP 403",
+      "PATCH /api/v1/orders/62/status → HTTP 403",
+      "GET /api/v1/notifications → HTTP 200",
+      "PATCH /api/v1/notifications/74/read → HTTP 403",
+      "Admin and ownership restrictions, ETag, stock updates, compensation and concurrent purchase passed.",
+      "Password and JWT canaries were absent from the inspected service logs."
+    ],
+    "steps": [
+      {
+        "test": "rest",
+        "passed": true,
+        "recovery": "No service interruption requested.",
+        "evidence": []
+      }
+    ],
+    "recovery": "No service interruption requested."
+  },
+  {
+    "id": "9f4a50b3-e056-4a57-adf8-614410c044a1",
+    "test": "inventory",
+    "requirement": 2,
+    "state": "Passed",
+    "stage": "Complete",
+    "created_at": "2026-11-28T08:04:44.021787+00:00",
+    "started_at": "2026-11-28T08:04:44.023194+00:00",
+    "finished_at": "2026-11-28T08:04:46.350972+00:00",
+    "duration_seconds": 2.33,
+    "current_step": 1,
+    "total_steps": 1,
+    "active_test": null,
+    "output": [
+      "POST /api/v1/auth/login → HTTP 200",
+      "POST /api/v1/auth/register → HTTP 201",
+      "POST /api/v1/auth/login → HTTP 200",
+      "POST /api/v1/products → HTTP 201",
+      "GetStock after SetStock: 10 units (112.5 ms including Docker exec)",
+      "POST /api/v1/orders → HTTP 201",
+      "GetStock after ReserveStock: 8 units (103.7 ms including Docker exec)",
+      "POST /api/v1/orders → HTTP 422",
+      "GetStock after rejected reservation: 8 units (102.2 ms including Docker exec)",
+      "PATCH /api/v1/orders/63/status → HTTP 200",
+      "GetStock after ReleaseStock: 10 units (101.0 ms including Docker exec)",
+      "GET /loki/api/v1/query_range → HTTP 200",
+      "GET /loki/api/v1/query_range → HTTP 200",
+      "SetStock: gRPC 0, 0.858 ms, 2968e693-ca0f-4140-9f9f-ee984febcf68",
+      "GET /loki/api/v1/query_range → HTTP 200",
+      "ReserveStock: gRPC 0, 1.115 ms, a71e760d-de5b-471a-b62a-091a9408d404",
+      "GET /loki/api/v1/query_range → HTTP 200",
+      "ReserveStock: gRPC 9, 0.149 ms, d9f56ca8-b3f9-4f36-a6c4-15024a8a642c",
+      "GET /loki/api/v1/query_range → HTTP 200",
+      "ReleaseStock: gRPC 0, 1.135 ms, 46bf1494-9be6-4231-ab14-f25af3fecd38",
+      "PATCH /api/v1/products/83/status → HTTP 200"
+    ],
+    "steps": [
+      {
+        "test": "inventory",
+        "passed": true,
+        "recovery": "No service interruption requested.",
+        "evidence": {
+          "inventory-web": {
+            "recorded_at": "2026-11-28T08:04:46.219696+00:00",
+            "product_id": 83,
+            "stock": [
+              {
+                "stage": "after SetStock",
+                "units": 10,
+                "elapsed_ms": 112.54
+              },
+              {
+                "stage": "after ReserveStock",
+                "units": 8,
+                "elapsed_ms": 103.73
+              },
+              {
+                "stage": "after rejected reservation",
+                "units": 8,
+                "elapsed_ms": 102.22
+              },
+              {
+                "stage": "after ReleaseStock",
+                "units": 10,
+                "elapsed_ms": 100.97
+              }
+            ],
+            "rpc": [
+              {
+                "rpc": "SetStock",
+                "grpc_code": 0,
+                "duration_ms": 0.858,
+                "correlation_id": "2968e693-ca0f-4140-9f9f-ee984febcf68"
+              },
+              {
+                "rpc": "ReserveStock",
+                "grpc_code": 0,
+                "duration_ms": 1.115,
+                "correlation_id": "a71e760d-de5b-471a-b62a-091a9408d404"
+              },
+              {
+                "rpc": "ReserveStock",
+                "grpc_code": 9,
+                "duration_ms": 0.149,
+                "correlation_id": "d9f56ca8-b3f9-4f36-a6c4-15024a8a642c"
+              },
+              {
+                "rpc": "ReleaseStock",
+                "grpc_code": 0,
+                "duration_ms": 1.135,
+                "correlation_id": "46bf1494-9be6-4231-ab14-f25af3fecd38"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "recovery": "No service interruption requested."
+  },
+  {
+    "id": "799d4132-1846-47b3-a486-994b821272b9",
+    "test": "inventory-outage",
+    "requirement": 2,
+    "state": "Passed",
+    "stage": "Complete",
+    "created_at": "2026-11-28T08:06:02.387190+00:00",
+    "started_at": "2026-11-28T08:06:02.387838+00:00",
+    "finished_at": "2026-11-28T08:06:09.345825+00:00",
+    "duration_seconds": 6.96,
+    "current_step": 1,
+    "total_steps": 1,
+    "active_test": null,
+    "output": [
+      "python3 scripts/phase1.py inventory-outage",
+      "POST /api/v1/auth/register → HTTP 201",
+      "POST /api/v1/auth/login → HTTP 200",
+      "POST /api/v1/auth/login → HTTP 200",
+      "POST /api/v1/products → HTTP 201",
+      " Container distributed-commerce-inventory-1 Stopping",
+      " Container distributed-commerce-inventory-1 Stopped",
+      "GET /api/v1/products → HTTP 200",
+      "POST /api/v1/orders → HTTP 503",
+      "Inventory stopped: order returned 503 while catalog remained available.",
+      " Container distributed-commerce-inventory-1 Starting",
+      " Container distributed-commerce-inventory-1 Started",
+      "POST /api/v1/orders → HTTP 201",
+      "Inventory restored: order 64 returned 201 and stock decreased."
+    ],
+    "steps": [
+      {
+        "test": "inventory-outage",
+        "passed": true,
+        "recovery": "Restored inventory.",
+        "evidence": []
+      }
+    ],
+    "recovery": "Restored inventory."
+  },
+  {
+    "id": "2477c07a-26c7-4740-a779-f266fb9f7d44",
+    "test": "cache",
+    "requirement": 3,
+    "state": "Passed",
+    "stage": "Complete",
+    "created_at": "2026-11-28T08:06:09.954670+00:00",
+    "started_at": "2026-11-28T08:06:09.955717+00:00",
+    "finished_at": "2026-11-28T08:06:10.981740+00:00",
+    "duration_seconds": 1.03,
+    "current_step": 1,
+    "total_steps": 1,
+    "active_test": null,
+    "output": [
+      "POST /api/v1/auth/login → HTTP 200",
+      "POST /api/v1/products → HTTP 201",
+      "GET /api/v1/products/85 → HTTP 200",
+      "GET /api/v1/products/85 → HTTP 200",
+      "GET /api/v1/products/85 → HTTP 304",
+      "PUT /api/v1/products/85 → HTTP 200",
+      "GET /api/v1/products/85 → HTTP 200",
+      "PATCH /api/v1/products/85/status → HTTP 200",
+      "Cold 7.31 ms, warm 6.26 ms, Redis keyspace hits +2.",
+      "Read route: mysql_replica. Default write route: mysql. Read-only: primary 0, replica 1.",
+      "ETag: HTTP 304 before write, HTTP 200 after."
+    ],
+    "steps": [
+      {
+        "test": "cache",
+        "passed": true,
+        "recovery": "No service interruption requested.",
+        "evidence": {
+          "cache-web": {
+            "recorded_at": "2026-11-28T08:06:10.858975+00:00",
+            "cold_ms": 7.31,
+            "warm_ms": 6.26,
+            "keyspace_hit_delta": 2,
+            "etag_before_status": 304,
+            "etag_after_status": 200,
+            "routing": "mysql_replica / mysql",
+            "read_only": {
+              "mysql": 0,
+              "mysql_replica": 1
+            }
+          }
+        }
+      }
+    ],
+    "recovery": "No service interruption requested."
+  },
+  {
+    "id": "657b8528-fe63-41b7-a66b-8aea50e6cc36",
+    "test": "realtime",
+    "requirement": 4,
+    "state": "Passed",
+    "stage": "Complete",
+    "created_at": "2026-11-28T08:06:11.343506+00:00",
+    "started_at": "2026-11-28T08:06:11.344486+00:00",
+    "finished_at": "2026-11-28T08:06:15.961268+00:00",
+    "duration_seconds": 4.62,
+    "current_step": 1,
+    "total_steps": 1,
+    "active_test": null,
+    "output": [
+      "python3 scripts/phase1.py realtime",
+      "POST /api/v1/auth/register → HTTP 201",
+      "POST /api/v1/auth/login → HTTP 200",
+      "POST /api/v1/auth/login → HTTP 200",
+      "POST /api/v1/products → HTTP 201",
+      "GET /api/v1/auth/me → HTTP 200",
+      "",
+      "",
+      "  █ THRESHOLDS",
+      "",
+      "    checks",
+      "    ✓ 'rate==1' rate=100.00%",
+      "",
+      "",
+      "  █ TOTAL RESULTS",
+      "",
+      "    checks_total.......: 5       3.291098/s",
+      "    checks_succeeded...: 100.00% 5 out of 5",
+      "    checks_failed......: 0.00%   0 out of 5",
+      "",
+      "    ✓ customer cannot subscribe to admin orders",
+      "    ✓ JWT authorizes the user channel",
+      "    ✓ real order accepted",
+      "    ✓ WebSocket upgrades through HAProxy",
+      "    ✓ RabbitMQ worker notification reached the WebSocket",
+      "",
+      "    HTTP",
+      "    http_req_duration..............: avg=9.85ms  min=6.5ms  med=8.51ms  max=14.54ms p(90)=13.33ms p(95)=13.93ms",
+      "      { expected_response:true }...: avg=11.52ms min=8.51ms med=11.52ms max=14.54ms p(90)=13.93ms p(95)=14.23ms",
+      "    http_req_failed................: 33.33% 1 out of 3",
+      "    http_reqs......................: 3      1.974659/s",
+      "",
+      "    EXECUTION",
+      "    iteration_duration.............: avg=1.51s   min=1.51s  med=1.51s   max=1.51s   p(90)=1.51s   p(95)=1.51s",
+      "    iterations.....................: 1      0.65822/s",
+      "    vus............................: 1      min=1      max=1",
+      "    vus_max........................: 1      min=1      max=1",
+      "",
+      "    NETWORK",
+      "    data_received..................: 2.6 kB 1.7 kB/s",
+      "    data_sent......................: 2.2 kB 1.5 kB/s",
+      "",
+      "    WEBSOCKET",
+      "    ws_connecting..................: avg=3.25ms  min=3.25ms med=3.25ms  max=3.25ms  p(90)=3.25ms  p(95)=3.25ms",
+      "    ws_msgs_received...............: 3      1.974659/s",
+      "    ws_msgs_sent...................: 1      0.65822/s",
+      "    ws_session_duration............: avg=1.51s   min=1.51s  med=1.51s   max=1.51s   p(90)=1.51s   p(95)=1.51s",
+      "    ws_sessions....................: 1      0.65822/s",
+      "",
+      "",
+      ""
+    ],
+    "steps": [
+      {
+        "test": "realtime",
+        "passed": true,
+        "recovery": "No service interruption requested.",
+        "evidence": []
+      }
+    ],
+    "recovery": "No service interruption requested."
+  },
+  {
+    "id": "af2a9c5e-a666-4318-94fe-8936f326107c",
+    "test": "failed-job",
+    "requirement": 4,
+    "state": "Passed",
+    "stage": "Complete",
+    "created_at": "2026-11-28T08:10:00.155266+00:00",
+    "started_at": "2026-11-28T08:10:00.155719+00:00",
+    "finished_at": "2026-11-28T08:10:58.560270+00:00",
+    "duration_seconds": 58.4,
+    "current_step": 1,
+    "total_steps": 1,
+    "active_test": null,
+    "output": [
+      "POST /api/v1/auth/register → HTTP 201",
+      "POST /api/v1/auth/login → HTTP 200",
+      "POST /api/v1/auth/login → HTTP 200",
+      "POST /api/v1/products → HTTP 201",
+      " Container distributed-commerce-mailpit-1 Stopping",
+      " Container distributed-commerce-mailpit-1 Stopped",
+      "POST /api/v1/orders → HTTP 201",
+      "Order 67: SMTP failure placed its confirmation in emails.delay.10000.",
+      "Order 67: after retry exhaustion, failed_jobs recorded UUID 3ba482d8-b060-4c43-a150-1886a1502dd8.",
+      " Container distributed-commerce-mailpit-1 Starting",
+      " Container distributed-commerce-mailpit-1 Started",
+      "GET /api/v1/messages → HTTP 200",
+      "GET /api/v1/messages → HTTP 200",
+      "GET /api/v1/messages → HTTP 200",
+      "Order 67: one email delivered after Mailpit recovery."
+    ],
+    "steps": [
+      {
+        "test": "failed-job",
+        "passed": true,
+        "recovery": "Restored mailpit.",
+        "evidence": []
+      }
+    ],
+    "recovery": "Restored mailpit."
+  }
+]

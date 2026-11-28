@@ -1,0 +1,41 @@
+python3 scripts/phase1.py realtime
+
+
+  █ THRESHOLDS
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......: 5       5.858505/s
+    checks_succeeded...: 100.00% 5 out of 5
+    checks_failed......: 0.00%   0 out of 5
+
+    ✓ customer cannot subscribe to admin orders
+    ✓ JWT authorizes the user channel
+    ✓ real order accepted
+    ✓ WebSocket upgrades through HAProxy
+    ✓ RabbitMQ worker notification reached the WebSocket
+
+    HTTP
+    http_req_duration..............: avg=11.44ms  min=7.88ms   med=8.4ms    max=18.03ms  p(90)=16.11ms  p(95)=17.07ms
+      { expected_response:true }...: avg=12.95ms  min=7.88ms   med=12.95ms  max=18.03ms  p(90)=17.02ms  p(95)=17.52ms
+    http_req_failed................: 33.33% 1 out of 3
+    http_reqs......................: 3      3.515103/s
+
+    EXECUTION
+    iteration_duration.............: avg=852ms    min=852ms    med=852ms    max=852ms    p(90)=852ms    p(95)=852ms
+    iterations.....................: 1      1.171701/s
+
+    NETWORK
+    data_received..................: 2.5 kB 2.9 kB/s
+    data_sent......................: 2.2 kB 2.6 kB/s
+
+    WEBSOCKET
+    ws_connecting..................: avg=5.82ms   min=5.82ms   med=5.82ms   max=5.82ms   p(90)=5.82ms   p(95)=5.82ms
+    ws_msgs_received...............: 3      3.515103/s
+    ws_msgs_sent...................: 1      1.171701/s
+    ws_session_duration............: avg=850.42ms min=850.42ms med=850.42ms max=850.42ms p(90)=850.42ms p(95)=850.42ms
+    ws_sessions....................: 1      1.171701/s

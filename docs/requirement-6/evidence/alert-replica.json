@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-11-27T19:43:31.654960+00:00",
+  "alert": "CommerceReplicaUnavailable",
+  "transitions": [
+    {
+      "state": "inactive",
+      "timestamp": "2026-11-27T19:42:55.007616+00:00"
+    },
+    {
+      "state": "pending",
+      "timestamp": "2026-11-27T19:43:09.469042+00:00"
+    },
+    {
+      "state": "firing",
+      "timestamp": "2026-11-27T19:43:24.563191+00:00"
+    },
+    {
+      "state": "inactive",
+      "timestamp": "2026-11-27T19:43:29.634356+00:00"
+    }
+  ],
+  "notifications": {
+    "firing": {
+      "subject": "[Commerce FIRING] CommerceReplicaUnavailable",
+      "created": "2026-11-27T19:43:25.913Z"
+    },
+    "resolved": {
+      "subject": "[Commerce RESOLVED] CommerceReplicaUnavailable",
+      "created": "2026-11-27T19:43:30.917Z"
+    }
+  },
+  "command": "make demo-replica-failure",
+  "down": {
+    "app1": 1,
+    "app3": 1,
+    "app2": 0
+  },
+  "restored": {
+    "app1": 1,
+    "app3": 1,
+    "app2": 1
+  },
+  "k6": {
+    "expected_requests": 500,
+    "iterations": 500,
+    "http_requests": 500,
+    "successful_requests": 494,
+    "failed_requests": 6,
+    "http_failure_rate": 0.012,
+    "p95_ms": 32.3942,
+    "instances": {
+      "app1": 228,
+      "app2": 38,
+      "app3": 228,
+      "unknown": 6
+    },
+    "check_passes": 494,
+    "check_failures": 6
+  },
+  "result": "PASS"
+}

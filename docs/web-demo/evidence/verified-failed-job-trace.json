@@ -1,0 +1,437 @@
+{
+  "order_id": 67,
+  "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+  "records": [
+    {
+      "timestamp": "2026-11-28T08:10:02.171212Z",
+      "level": "info",
+      "service": "laravel",
+      "instance": "app3",
+      "event": "http.request_received",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.179667Z",
+      "level": "info",
+      "service": "laravel",
+      "instance": "app3",
+      "event": "order.creation_started",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.190299Z",
+      "level": "info",
+      "service": "laravel",
+      "instance": "app3",
+      "event": "inventory.rpc_requested",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "product_id": 88,
+      "rpc": "ReserveStock"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.193685Z",
+      "level": "info",
+      "service": "inventory",
+      "instance": "inventory",
+      "event": "inventory.rpc_completed",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "rpc": "ReserveStock",
+      "grpc_code": 0,
+      "duration_ms": 1.308,
+      "product_id": 88
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.194220Z",
+      "level": "info",
+      "service": "laravel",
+      "instance": "app3",
+      "event": "inventory.rpc_result",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "product_id": 88,
+      "grpc_code": 0,
+      "duration_ms": 3.844,
+      "rpc": "ReserveStock"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.198133Z",
+      "level": "info",
+      "service": "laravel",
+      "instance": "app3",
+      "event": "outbox.event_created",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "queue": "outbox"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.200524Z",
+      "level": "info",
+      "service": "laravel",
+      "instance": "app3",
+      "event": "order.persisted",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.203597Z",
+      "level": "info",
+      "service": "laravel",
+      "instance": "app3",
+      "event": "http.request_completed",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "status": 201,
+      "duration_ms": 32.274
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.518402Z",
+      "level": "info",
+      "service": "outbox",
+      "instance": "publisher",
+      "event": "job.received",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 0.04,
+      "queue": "outbox"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.519384Z",
+      "level": "info",
+      "service": "outbox",
+      "instance": "publisher",
+      "event": "outbox.event_received",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "queue": "outbox"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.530866Z",
+      "level": "info",
+      "service": "outbox",
+      "instance": "publisher",
+      "event": "rabbitmq.message_published",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "queue": "orders"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.531573Z",
+      "level": "info",
+      "service": "outbox",
+      "instance": "publisher",
+      "event": "rabbitmq.message_published",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "queue": "orders"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.532704Z",
+      "level": "info",
+      "service": "outbox",
+      "instance": "publisher",
+      "event": "rabbitmq.message_published",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.538432Z",
+      "level": "info",
+      "service": "outbox",
+      "instance": "publisher",
+      "event": "job.completed",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 21.044,
+      "queue": "outbox"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.590400Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.received",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 0.042,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.629403Z",
+      "level": "warning",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.exception",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 39.959,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.633937Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "rabbitmq.message_published",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "queue": "emails.delay.10000"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.634090Z",
+      "level": "warning",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.retry_scheduled",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 44.669,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.636173Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.received",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 0.005,
+      "queue": "orders"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.637388Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "notification.created",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.640650Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.completed",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 4.465,
+      "queue": "orders"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.641437Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.received",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 0.004,
+      "queue": "orders"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:02.642053Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.completed",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 0.619,
+      "queue": "orders"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:12.655161Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.received",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 0.021,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:12.661944Z",
+      "level": "warning",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.exception",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 6.806,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:12.664520Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "rabbitmq.message_published",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "queue": "emails.delay.12000"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:12.664592Z",
+      "level": "warning",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.retry_scheduled",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 9.463,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:24.681211Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.received",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 0.05,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:24.701147Z",
+      "level": "warning",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.exception",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 19.977,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:24.706974Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "rabbitmq.message_published",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "queue": "emails.delay.14000"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:24.707148Z",
+      "level": "warning",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.retry_scheduled",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 26.02,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:38.757768Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.received",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 0.044,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:38.776374Z",
+      "level": "warning",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.exception",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 18.632,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:38.781197Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "rabbitmq.message_published",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "queue": "emails.delay.16000"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:38.781373Z",
+      "level": "warning",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.retry_scheduled",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 23.682,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:54.811925Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.received",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 0.058,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:54.827889Z",
+      "level": "error",
+      "service": "worker",
+      "instance": "worker1",
+      "event": "job.failed",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 16.052,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:56.025085Z",
+      "level": "info",
+      "service": "laravel",
+      "instance": "app1",
+      "event": "rabbitmq.message_published",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:56.510484Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker2",
+      "event": "job.received",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 0.12,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:56.568015Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker2",
+      "event": "mail.processed",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "queue": "emails"
+    },
+    {
+      "timestamp": "2026-11-28T08:10:56.568229Z",
+      "level": "info",
+      "service": "worker",
+      "instance": "worker2",
+      "event": "job.completed",
+      "correlation_id": "8f3b3fe7-fc75-4524-bc4e-2e7a3e8fc32b",
+      "order_id": 67,
+      "duration_ms": 60.66,
+      "queue": "emails"
+    }
+  ]
+}

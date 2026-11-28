@@ -1,0 +1,68 @@
+discovery.docker "commerce" {
+  host = "unix:///var/run/docker.sock"
+
+  filter {
+    name   = "label"
+    values = ["com.docker.compose.project=" + sys.env("MONITORED_COMPOSE_PROJECT")]
+  }
+}
+
+discovery.relabel "application" {
+  targets = []
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    regex         = "app|app2|app3|inventory|publisher|worker1|worker2|worker3"
+    action        = "keep"
+  }
+
+  rule {
+    source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+    target_label  = "container_service"
+  }
+}
+
+loki.source.docker "commerce" {
+  host          = "unix:///var/run/docker.sock"
+  targets       = discovery.docker.commerce.targets
+  relabel_rules = discovery.relabel.application.rules
+  forward_to    = [loki.process.application.receiver]
+}
+
+loki.process "application" {
+  stage.match {
+    selector = "{container_service=~\".+\"} !~ \"^\\\\{\""
+    action   = "drop"
+  }
+
+  stage.json {
+    drop_malformed = true
+    expressions = {
+      service  = "service",
+      instance = "instance",
+    }
+  }
+
+  stage.labels {
+    values = {
+      service  = "",
+      instance = "",
+    }
+  }
+
+  stage.static_labels {
+    values = { environment = "local" }
+  }
+
+  stage.label_drop {
+    values = ["container_service"]
+  }
+
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

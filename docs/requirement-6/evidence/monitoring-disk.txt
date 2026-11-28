@@ -1,0 +1,5 @@
+distributed-commerce_alloy-data                                    1         82.04kB
+distributed-commerce_loki-data                                     1         1.237MB
+distributed-commerce_alertmanager-data                             1         370B
+distributed-commerce_prometheus-data                               1         3.787MB
+distributed-commerce_grafana-data                                  1         245.6MB

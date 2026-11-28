@@ -1,0 +1,63 @@
+{
+  "recorded_at": "2026-11-28T08:11:49.469Z",
+  "browser": "158.0.8127.37",
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "Browser scenario · rest",
+      "result": "PASS",
+      "details": {
+        "duration_seconds": 4.1,
+        "recovery": "No service interruption requested."
+      }
+    },
+    {
+      "check": "Browser scenario · inventory",
+      "result": "PASS",
+      "details": {
+        "duration_seconds": 2.33,
+        "recovery": "No service interruption requested."
+      }
+    },
+    {
+      "check": "Browser scenario · inventory-outage",
+      "result": "PASS",
+      "details": {
+        "duration_seconds": 6.96,
+        "recovery": "Restored inventory."
+      }
+    },
+    {
+      "check": "Browser scenario · cache",
+      "result": "PASS",
+      "details": {
+        "duration_seconds": 1.03,
+        "recovery": "No service interruption requested."
+      }
+    },
+    {
+      "check": "Browser scenario · realtime",
+      "result": "PASS",
+      "details": {
+        "duration_seconds": 4.62,
+        "recovery": "No service interruption requested."
+      }
+    },
+    {
+      "check": "Browser scenario · failed-job",
+      "result": "PASS",
+      "details": {
+        "duration_seconds": 58.4,
+        "recovery": "Restored mailpit."
+      }
+    },
+    {
+      "check": "Runner restart preserves results, with safe terminal commands shown during downtime",
+      "result": "PASS"
+    },
+    {
+      "check": "Results filter and sanitized JSON download return persisted executions",
+      "result": "PASS"
+    }
+  ]
+}

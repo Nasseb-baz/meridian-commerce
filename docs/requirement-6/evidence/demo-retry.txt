@@ -1,0 +1,3 @@
+Stop Mailpit temporarily and follow one email across its real job attempts.
+Grafana: http://localhost:3000/d/commerce-req6
+PASS: retry

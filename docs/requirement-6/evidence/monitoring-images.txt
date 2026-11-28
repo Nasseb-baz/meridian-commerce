@@ -1,0 +1,5 @@
+prom/prometheus:v3.16.0 linux/arm64 prom/prometheus@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+prom/alertmanager:v0.35.1 linux/arm64 prom/alertmanager@sha256:4e3d029e69c7f61dd53a2b31a3dc427a2b81736cffca185c0854075e07969e36
+grafana/grafana:13.3.2 linux/arm64 grafana/grafana@sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101
+grafana/loki:3.7.11 linux/arm64 grafana/loki@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e
+grafana/alloy:v1.22.0 linux/arm64 grafana/alloy@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189
